@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* js + abertura: só arma a abertura se houver movimento; uma trava de segurança mostra o hero de qualquer forma */
+    (function (d) {
+      d.className = d.className.replace("no-js", "js");
+      if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("intro");
+        setTimeout(function () { if (!window.__introStarted) d.classList.remove("intro"); }, 2600);
+      }
+    })(document.documentElement);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Let Azevedo | DJ</title>
+  <meta name="description" content="Site oficial da DJ Let Azevedo. Funk e palco desde 2019, das noites do Recife para o Brasil. Shows, músicas e contratação.">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Let Azevedo">
+  <meta property="og:title" content="Let Azevedo | DJ">
+  <meta property="og:description" content="Site oficial da DJ Let Azevedo. Shows, músicas e contratação.">
+  <meta property="og:image" content="images/brand/og-let-azevedo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Let Azevedo com a logo oficial">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Let Azevedo | DJ">
+  <meta name="twitter:description" content="Site oficial da DJ Let Azevedo. Shows, músicas e contratação.">
+  <meta name="twitter:image" content="images/brand/og-let-azevedo.jpg">
+  <!-- Domínio oficial ainda não definido: ao publicar, adicione <link rel="canonical"> e use URLs absolutas no og:image. -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/brand/icon-512.png">
+  <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+
+  <!-- tipografia local (WOFF2, subconjunto latino): Anton nos títulos principais + Inter Variable (eixo wght) no restante -->
+  <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- fotografia do hero e logo: prioridade máxima -->
+  <link rel="preload" as="image" type="image/avif" href="images/hero/let-palco-vermelho-720.avif"
+        imagesrcset="images/hero/let-palco-vermelho-480.avif 480w, images/hero/let-palco-vermelho-720.avif 720w, images/hero/let-palco-vermelho-960.avif 960w, images/hero/let-palco-vermelho-1164.avif 1164w"
+        imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="images/brand/logo-let-azevedo-branca.webp">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16.5 9.5 5 5"/><path d="m21.5 9.5-5 5"/></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="fill"/></symbol>
+      <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7 9.6c3.6-1 7.4-.7 10.4 1"/><path d="M7.6 12.7c3-.8 6-.5 8.6.9"/><path d="M8.2 15.6c2.4-.6 4.7-.4 6.8.7"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.3A8.6 8.6 0 1 1 8 19.3z"/><path d="M9.2 8.3c.3-.4.7-.4.9 0l.8 1.7c.1.3 0 .6-.2.8l-.5.5c.6 1.3 1.6 2.3 2.9 2.9l.5-.5c.2-.2.5-.3.8-.2l1.7.8c.4.2.4.6 0 .9-.8.9-2 1.1-3.1.6a8.5 8.5 0 0 1-4.3-4.3c-.5-1.1-.3-2.3.5-3.2z" class="fill"/></symbol>
+      <symbol id="i-playc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z" class="fill"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-motion" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+      <symbol id="i-motion-on" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" class="fill"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- FUNDO RAW URBAN EDITORIAL — composição única e fixa; muda com a rolagem (data-bg) -->
+  <div class="atmo" aria-hidden="true" data-bg="hero">
+    <span class="atmo__paper"></span>
+    <span class="atmo__dots atmo__dots--a"></span>
+    <span class="atmo__dots atmo__dots--b"></span>
+    <span class="atmo__brush atmo__brush--a"></span>
+    <span class="atmo__brush atmo__brush--b"></span>
+    <span class="atmo__word">FUNK</span>
+    <span class="atmo__chev">&gt;&gt;&gt;</span>
+    <span class="atmo__logo"></span>
+    <span class="atmo__grain"></span>
+  </div>
+
+  <!-- MENU -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#inicio" aria-label="Let Azevedo — início">
+        <img src="images/brand/logo-let-azevedo-branca.webp" alt="Let Azevedo" width="2400" height="834">
+      </a>
+      <nav class="nav__menu" id="menu" aria-label="Principal">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#inicio" data-nav="inicio"><span data-vp='{"from":"wght 500","to":"wght 780","waveTo":"wght 680","radius":140,"falloff":"gaussian","smoothing":0.2,"idleWave":true,"when":"menu","tint":true}'>Início</span></a></li>
+          <li><a class="nav__link" href="#quem-sou" data-nav="quem-sou"><span data-vp='{"from":"wght 500","to":"wght 780","waveTo":"wght 680","radius":140,"falloff":"gaussian","smoothing":0.2,"idleWave":true,"when":"menu","tint":true}'>Quem sou eu</span></a></li>
+          <li><a class="nav__link" href="#shows" data-nav="shows"><span data-vp='{"from":"wght 500","to":"wght 780","waveTo":"wght 680","radius":140,"falloff":"gaussian","smoothing":0.2,"idleWave":true,"when":"menu","tint":true}'>Shows</span></a></li>
+          <li><a class="nav__link" href="#musicas" data-nav="musicas"><span data-vp='{"from":"wght 500","to":"wght 780","waveTo":"wght 680","radius":140,"falloff":"gaussian","smoothing":0.2,"idleWave":true,"when":"menu","tint":true}'>Músicas</span></a></li>
+          <li><a class="nav__link" href="#contato" data-nav="contato"><span data-vp='{"from":"wght 500","to":"wght 780","waveTo":"wght 680","radius":140,"falloff":"gaussian","smoothing":0.2,"idleWave":true,"when":"menu","tint":true}'>Contato</span></a></li>
+        </ul>
+        <span class="nav__indicator" id="nav-indicator" aria-hidden="true"></span>
+      </nav>
+      <!-- controle discreto para pausar movimentos contínuos -->
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pausar movimentos" title="Pausar movimentos">
+        <svg class="icon"><use href="#i-motion"/></svg>
+      </button>
+      <a class="btn btn--brand btn--sm nav__cta magnetic" href="#contato" data-booking>Contratar</a>
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- HERO — capa audiovisual: uma fotografia oficial de ponta a ponta + logo oficial como protagonista -->
+    <section class="hero" id="inicio" aria-label="Let Azevedo">
+      <div class="hero__media" id="hero-media">
+        <!-- fotografia de ponta a ponta (cover), sem zoom extra; enquadramento ajustado por proporção de tela -->
+        <div class="hero__photo" id="hero-photo">
+          <picture>
+            <source type="image/avif" srcset="images/hero/let-palco-vermelho-480.avif 480w, images/hero/let-palco-vermelho-720.avif 720w, images/hero/let-palco-vermelho-960.avif 960w, images/hero/let-palco-vermelho-1164.avif 1164w" sizes="100vw">
+            <img id="hero-img" src="images/hero/let-palco-vermelho-720.webp"
+                 srcset="images/hero/let-palco-vermelho-480.webp 480w, images/hero/let-palco-vermelho-720.webp 720w, images/hero/let-palco-vermelho-960.webp 960w, images/hero/let-palco-vermelho-1164.webp 1164w"
+                 sizes="100vw" width="1164" height="2576" fetchpriority="high" decoding="async"
+                 alt="Let Azevedo cantando ao microfone no alto da cabine, sob a luz vermelha do palco">
+          </picture>
+        </div>
+        <span class="hero__shade" aria-hidden="true"></span>
+        <span class="hero__grain" aria-hidden="true"></span>
+      </div>
+      <h1 class="hero__brand" id="hero-brand">
+        <img src="images/brand/logo-let-azevedo-branca.webp" alt="Let Azevedo" width="2400" height="834" fetchpriority="high">
+      </h1>
+      <div class="hero__ui" id="hero-ui">
+        <a class="btn btn--brand magnetic" href="#contato" data-booking>Contrate a Let <svg class="icon icon--end" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="release-chip" id="hero-release" href="https://open.spotify.com/track/6UVWsxD0YX5e2bMnkkM0qw" target="_blank" rel="noopener noreferrer">
+          <img src="images/music/infinito-subversivo.webp" alt="" width="372" height="372">
+          <span class="release-chip__txt"><small>Último lançamento</small><strong>Infinito Subversivo</strong></span>
+          <svg class="icon release-chip__play" aria-hidden="true"><use href="#i-playc"/></svg>
+          <span class="sr-only">— ouvir no Spotify</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- QUEM SOU EU -->
+    <section class="bio" id="quem-sou" aria-labelledby="bio-title" data-atmo="bio">
+      <div class="bio__inner">
+        <h2 class="bio__title" id="bio-title"
+            data-fold='{"foldStyle":"paper","splitBy":"char","hinge":"top","trigger":"scroll","foldAngle":92,"duration":0.65,"stagger":0.045,"staggerFrom":"start","ease":"power3.out","perspective":700,"creaseShading":0.35,"hoverRefold":false}'>Quem sou eu</h2>
+        <p class="bio__text" data-type>Let Azevedo iniciou sua carreira como DJ em 2019, nas noites do <em>Recife</em>. Com o <em>funk</em> como sua principal identidade musical, conquistou espaço em grandes eventos e expandiu sua trajetória para diversas cidades do Brasil.</p>
+        <p class="bio__text bio__text--b" data-type>Com <em>presença de palco</em> marcante, intensidade e conexão com o público, Let leva sua personalidade a cada apresentação.</p>
+      </div>
+    </section>
+
+    <!-- GALERIA EDITORIAL (espacial) -->
+    <section class="gallery" id="galeria" aria-label="Fotografias oficiais" data-atmo="galeria">
+      <div class="gallery__viewport" id="gallery" tabindex="0" role="region" aria-roledescription="galeria" aria-label="Fotografias da Let Azevedo. Deslize ou use as setas do teclado.">
+        <ul class="gallery__track" id="gallery-track"></ul>
+      </div>
+    </section>
+
+    <!-- ASSINATURA (divisor) -->
+    <div class="signature" aria-hidden="true">
+      <div class="signature__track" id="signature-track"></div>
+    </div>
+
+    <!-- TRANSIÇÃO DE PALCO -->
+    <section class="gate" id="gate" aria-label="Palco" data-atmo="gate">
+      <figure class="gate__frame">
+        <img src="images/shows/palco-painel-pink-960.webp"
+             srcset="images/shows/palco-painel-pink-960.webp 960w, images/shows/palco-painel-pink-1920.webp 1920w"
+             sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async"
+             alt="Let Azevedo na cabine, diante do painel de LED pink com sua logo e jatos de fogo">
+      </figure>
+    </section>
+
+    <!-- SHOWS -->
+    <section class="shows" id="shows" aria-labelledby="shows-title" data-atmo="shows">
+      <div class="shows__bg" aria-hidden="true">
+        <img src="images/shows/palco-chamas-960.webp"
+             srcset="images/shows/palco-chamas-960.webp 960w, images/shows/palco-chamas-1920.webp 1920w"
+             sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="shows__inner">
+        <h2 class="shows__title title-reveal" id="shows-title"><span class="tr__in">Shows</span></h2>
+
+        <div class="shows__stage">
+          <!-- vídeo integrado ao palco: bordas em máscara suave, controles acessíveis -->
+          <div class="player" id="player">
+            <div class="player__media">
+              <div class="player__poster" aria-hidden="true">
+                <img src="images/brand/logo-let-azevedo-branca.webp" alt="" width="2400" height="834" loading="lazy">
+              </div>
+              <video class="player__video" id="player-video" playsinline muted preload="none"></video>
+              <span class="player__leak" aria-hidden="true"></span>
+            </div>
+            <div class="player__bar">
+              <button class="player__btn" id="player-play" type="button" aria-label="Reproduzir vídeo"><svg class="icon icon--fill"><use href="#i-play"/></svg></button>
+              <button class="player__btn" id="player-sound" type="button" aria-label="Ativar som"><svg class="icon"><use href="#i-mute"/></svg></button>
+              <button class="player__btn" id="player-full" type="button" aria-label="Tela cheia"><svg class="icon"><use href="#i-full"/></svg></button>
+            </div>
+          </div>
+          <div class="player__select" id="player-select" role="tablist" aria-label="Vídeos oficiais"></div>
+        </div>
+
+        <div class="shows__info">
+                    <ol class="events" id="events"></ol>
+        </div>
+      </div>
+
+      <div class="strips">
+        <div class="strip" aria-labelledby="palco-com">
+          <h3 class="strip__label" id="palco-com">Já dividiu palco com</h3>
+          <div class="marquee" id="marquee-artistas"></div>
+        </div>
+        <div class="strip" aria-labelledby="presenca">
+          <h3 class="strip__label" id="presenca">Presença pelo Brasil</h3>
+          <div class="marquee marquee--reverse marquee--cities" id="marquee-cidades"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÚSICAS — último lançamento em destaque + carrossel com os demais (dados em LET.lancamentos) -->
+    <section class="music" id="musicas" aria-labelledby="music-title" data-atmo="musicas">
+      <h2 class="music__title title-reveal" id="music-title"><span class="tr__in">Músicas</span></h2>
+
+      <article class="feature" id="feature" aria-labelledby="feature-title">
+        <p class="feature__label">Último lançamento</p>
+        <a class="feature__cover" id="feature-cover" href="https://open.spotify.com/track/6UVWsxD0YX5e2bMnkkM0qw" target="_blank" rel="noopener noreferrer" aria-label="Infinito Subversivo no Spotify">
+          <img src="images/music/infinito-subversivo.webp" alt="Capa oficial de Infinito Subversivo" width="372" height="372" loading="lazy" decoding="async">
+        </a>
+        <div class="feature__copy">
+          <h3 class="feature__title title-reveal" id="feature-title"><span class="tr__in">Infinito Subversivo</span></h3>
+          <a class="btn btn--spotify magnetic" id="feature-listen" href="https://open.spotify.com/track/6UVWsxD0YX5e2bMnkkM0qw" target="_blank" rel="noopener noreferrer">
+            <svg class="icon"><use href="#i-spotify"/></svg> Ouvir no Spotify
+          </a>
+        </div>
+      </article>
+
+      <div class="discs" id="discs">
+        <button class="discs__arrow discs__arrow--prev" type="button" id="discs-prev" aria-label="Lançamento anterior"><svg class="icon"><use href="#i-chev"/></svg></button>
+        <div class="discs__viewport" id="discs-viewport" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Outros lançamentos. Deslize ou use as setas do teclado.">
+          <ul class="discs__track" id="discs-track"></ul>
+        </div>
+        <button class="discs__arrow discs__arrow--next" type="button" id="discs-next" aria-label="Próximo lançamento"><svg class="icon"><use href="#i-chev"/></svg></button>
+        <div class="discs__dots" id="discs-dots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- CONTRATAÇÃO -->
+    <section class="contact" id="contato" aria-labelledby="contact-title" data-atmo="contato">
+      <div class="contact__inner">
+        <h2 class="contact__title title-reveal" id="contact-title"><span class="tr__in">Contrate <span class="tr__pink">Let&nbsp;Azevedo</span></span></h2>
+        <div class="contact__card">
+          <p class="contact__label">Bookings / Shows</p>
+          <a class="contact__phone" href="tel:+5581995157381">(81) 99515-7381</a>
+          <div class="contact__actions">
+            <a class="btn btn--brand btn--lg magnetic" id="contact-book" href="#" data-booking target="_blank" rel="noopener noreferrer">
+              <svg class="icon"><use href="#i-whatsapp"/></svg> Solicitar contratação
+            </a>
+            <a class="btn btn--ghost magnetic" id="contact-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp direto <svg class="icon icon--end" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost magnetic" href="https://www.instagram.com/djletazevedo/" target="_blank" rel="noopener noreferrer">
+              <svg class="icon"><use href="#i-instagram"/></svg> @djletazevedo
+            </a>
+          </div>
+        </div>
+        <!-- [PENDENTE] botão do presskit em PDF: adicionar quando o arquivo oficial for enviado (assets/presskit/) -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer__brand" href="#inicio" aria-label="Let Azevedo — voltar ao início">
+      <img src="images/brand/logo-let-azevedo-branca.webp" alt="Let Azevedo" width="2400" height="834" loading="lazy">
+    </a>
+    <div class="footer__social">
+      <a class="social" href="https://www.instagram.com/djletazevedo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+      <a class="social" href="https://open.spotify.com/track/6UVWsxD0YX5e2bMnkkM0qw" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><svg class="icon"><use href="#i-spotify"/></svg></a>
+      <a class="social" id="footer-wa" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+    </div>
+    <p class="footer__copy">© <span id="year">2026</span> Let Azevedo</p>
+  </footer>
+
+  <!-- SMART BOOKING — janela minimalista; a mensagem segue organizada para o WhatsApp oficial (sem backend) -->
+  <dialog class="booking" id="booking" aria-labelledby="booking-title">
+    <form class="booking__panel" id="booking-form" novalidate>
+      <button class="booking__close" type="button" id="booking-close" aria-label="Fechar"><span></span><span></span></button>
+      <p class="booking__kicker">Bookings / Shows</p>
+      <h2 class="booking__title" id="booking-title">Contratar Let Azevedo</h2>
+      <p class="booking__hint">Preencha o que souber. A mensagem vai pronta para o WhatsApp oficial.</p>
+      <div class="booking__grid">
+        <label class="field field--wide"><span>Seu nome</span><input name="nome" type="text" autocomplete="name" required maxlength="80"></label>
+        <label class="field field--wide"><span>Tipo de evento</span><input name="tipo" type="text" list="tipos" maxlength="80"></label>
+        <label class="field"><span>Data</span><input name="data" type="date"></label>
+        <label class="field"><span>Cidade</span><input name="cidade" type="text" autocomplete="address-level2" maxlength="60"></label>
+      </div>
+      <datalist id="tipos"><option value="Festa"><option value="Show / casa noturna"><option value="Evento privado"><option value="Evento corporativo"><option value="Formatura"><option value="Casamento"></datalist>
+      <p class="booking__error" id="booking-error" role="alert" hidden>Informe seu nome para enviar.</p>
+      <button class="btn btn--brand btn--lg booking__send" type="submit"><svg class="icon"><use href="#i-whatsapp"/></svg> Enviar pelo WhatsApp</button>
+      <a class="booking__direct" id="booking-direct" href="#" target="_blank" rel="noopener noreferrer">Prefiro falar direto no WhatsApp</a>
+    </form>
+  </dialog>
+
+  <!-- WhatsApp flutuante (aparece depois do hero e some na área de contato) -->
+  <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Contratar pelo WhatsApp">
+    <svg class="icon"><use href="#i-whatsapp"/></svg>
+  </a>
+
+  <!-- a foto e a logo do hero já estão no HTML (carregam primeiro); GSAP anima a abertura e a rolagem -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/atmosphere.js" defer></script>
+  <script src="js/foldtext.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/variable-proximity.js" defer></script>
+  <script src="js/stage.js" defer></script>
+</body>
+</html>

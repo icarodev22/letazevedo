@@ -1,0 +1,2 @@
+Coloque aqui o presskit oficial em PDF (ex.: presskit-let-azevedo.pdf).
+Depois, adicione o botão no index.html, na seção #contato (há um comentário [PENDENTE] indicando o lugar).
